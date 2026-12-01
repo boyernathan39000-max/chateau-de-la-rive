@@ -726,3 +726,7 @@ body { overflow-x: clip; }
   .tarifs--empile td { border: 0; padding: 4px 0; }
   .tarifs--empile td::before { content: attr(data-label); display: block; font: 600 12px/1.4 var(--f-texte); letter-spacing: .18em; text-transform: uppercase; color: var(--noir); }
 }
+
+/* emplacement de la visite à 360° sur fond nuit */
+.section--nuit .brief { background: transparent; border-color: rgba(188,156,110,.6); }
+.section--nuit .brief p { color: #d9d4cb; }
