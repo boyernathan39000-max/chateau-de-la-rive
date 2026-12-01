@@ -78,8 +78,11 @@ sup { font-size: .6em; line-height: 0; vertical-align: super; }
 .menu-ouvert .burger__traits::before { top: 8px; transform: rotate(45deg); }
 .menu-ouvert .burger__traits::after { top: 8px; transform: rotate(-45deg); }
 .menu-ouvert .burger__traits i { opacity: 0; }
-.entete__appel { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); color: #fff; text-decoration: none; font: 600 11px/1 var(--f-texte); letter-spacing: .22em; text-transform: uppercase; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.55); transition: border-color .3s; }
+.entete__appel { color: #fff; text-decoration: none; font: 600 11px/1 var(--f-texte); letter-spacing: .22em; text-transform: uppercase; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.55); transition: border-color .3s; }
 .entete__appel:hover { border-color: var(--or); }
+.entete__actions { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 28px; }
+.entete__cadeau { display: inline-block; padding: 11px 20px; background: var(--or); border: 1px solid var(--or); color: var(--noir); text-decoration: none; font: 600 11px/1 var(--f-texte); letter-spacing: .22em; text-transform: uppercase; white-space: nowrap; transition: background .3s, color .3s; }
+.entete__cadeau:hover { background: transparent; color: #fff; }
 
 .menu-plein { position: fixed; inset: 0; z-index: 55; background: #0c0c0c; color: #fff; overflow-y: auto; padding: 120px 0 60px; visibility: hidden; opacity: 0; clip-path: inset(0 100% 0 0); transition: clip-path .65s cubic-bezier(.7,0,.2,1), opacity .4s, visibility 0s .65s; }
 .menu-ouvert .menu-plein { visibility: visible; opacity: 1; clip-path: inset(0 0 0 0); transition: clip-path .65s cubic-bezier(.7,0,.2,1), opacity .3s, visibility 0s; }
@@ -303,6 +306,7 @@ sup { font-size: .6em; line-height: 0; vertical-align: super; }
 
 /* 15. Adaptation --------------------------------------------------------- */
 @media (max-width: 1100px) {
+  .entete__appel { display: none; }
       .etapes { grid-template-columns: repeat(2, 1fr); }
   .pave-icones { grid-template-columns: repeat(2, 1fr); }
   .tuiles { grid-template-columns: 1fr 1fr; }
@@ -312,6 +316,9 @@ sup { font-size: .6em; line-height: 0; vertical-align: super; }
   body { font-size: 16px; }
   .colonne-icones, .entete__appel { display: none; }
   .burger { left: 12px; }
+  .entete__actions { right: 12px; }
+  .entete__cadeau { padding: 10px 12px; font-size: 10px; letter-spacing: .14em; }
+  .entete__cadeau-long { display: none; }
   .portes { flex-direction: column; height: auto; }
   .porte { flex: none !important; min-height: 380px; border-left: 0; border-top: 1px solid rgba(255,255,255,.28); }
   
