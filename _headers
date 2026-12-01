@@ -1,0 +1,24 @@
+# En-têtes de sécurité du Château de la Rive (syntaxe Netlify et Cloudflare Pages).
+# Le site final tourne sur WordPress chez OVH : ces mêmes en-têtes se posent alors dans le .htaccess (voir le dossier de mise en ligne).
+# Le site ne charge aucune ressource externe (polices, images, vidéo et scripts sont dans le site) : la politique reste donc fermée.
+# Quand le lien de paiement Stripe ou la visite 360° arriveront, ils s'ouvrent par un lien ou s'intègrent par frame-src : adapter alors cette ligne.
+
+/*
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; connect-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src 'self'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=2592000
